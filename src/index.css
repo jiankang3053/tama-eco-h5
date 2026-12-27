@@ -1,0 +1,513 @@
+:root {
+  --ink: #2a1b3d;
+  --ink-soft: #5b4973;
+  --cream: #fff9ee;
+  --mint: #5be8c1;
+  --mint-deep: #14b88a;
+  --mint-shell: #a7f8e0;
+  --orange: #ff6b35;
+  --pink: #ff5c8a;
+  --lemon: #ffe14d;
+  --sky: #55d6ff;
+  --lavender: #9b7bff;
+  --radius-shell: 38px;
+  --radius-screen: 26px;
+  --font-rounded: "PingFang SC", "Hiragino Maru Gothic ProN", "Microsoft YaHei", "YouYuan", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: var(--font-rounded);
+  color: var(--ink);
+  background: #effcf8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Desktop presentation desk mat */
+.app-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255, 225, 77, 0.34), transparent 36%),
+    radial-gradient(circle at 86% 22%, rgba(255, 92, 138, 0.22), transparent 38%),
+    radial-gradient(circle at 82% 84%, rgba(91, 232, 193, 0.36), transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(155, 123, 255, 0.22), transparent 38%),
+    radial-gradient(#c4ebe0 1.4px, transparent 1.4px),
+    #f3fdf9;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+}
+
+/* Y2K Translucent Mint-Jelly Handheld Shell */
+.handheld-shell {
+  width: 100%;
+  height: 100%;
+  max-width: 430px;
+  max-height: 900px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 14px;
+  background: linear-gradient(155deg, #c9fff0 0%, #8cf2d5 46%, #7be6d8 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Translucent jelly specular rim highlight */
+.handheld-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 30% at 30% 0%, rgba(255, 255, 255, 0.72), transparent 65%),
+    radial-gradient(ellipse 60% 24% at 88% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
+  z-index: 0;
+}
+
+@media (min-width: 500px) {
+  .handheld-shell {
+    width: 394px;
+    height: min(844px, 94dvh);
+    border-radius: var(--radius-shell);
+    border: 4px solid var(--ink);
+    box-shadow:
+      0 26px 65px rgba(42, 27, 61, 0.22),
+      0 10px 0 #4ac8a8,
+      0 14px 0 var(--ink),
+      inset 0 4px 10px rgba(255, 255, 255, 0.85),
+      inset 0 -6px 14px rgba(15, 160, 128, 0.28);
+    padding: 13px 13px 16px;
+  }
+}
+
+/* Handheld top header bezel */
+.shell-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 10px;
+  flex-shrink: 0;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.led-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #38f29e;
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 10px rgba(56, 242, 158, 0.9);
+  animation: ledPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.78; }
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ink);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  color: var(--ink);
+}
+
+.brand-pill span {
+  color: var(--orange);
+}
+
+.header-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.stat-chip.stars {
+  background: #fff5c0;
+}
+
+.icon-candy-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 0 3px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  padding: 0;
+}
+
+.icon-candy-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.icon-candy-btn.accent {
+  background: var(--lemon);
+}
+
+/* Main Recessed Screen Viewport */
+.shell-screen-frame {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius-screen);
+  border: 3.5px solid var(--ink);
+  background: #fffdf7;
+  box-shadow:
+    inset 0 3px 8px rgba(42, 27, 61, 0.12),
+    0 5px 0 rgba(255, 255, 255, 0.68);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bottom Physical Handheld Control Deck */
+.shell-controls {
+  position: relative;
+  z-index: 5;
+  padding: 11px 2px 2px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.candy-nav-btn {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 8px 4px 7px;
+  background: var(--cream);
+  box-shadow: 0 4px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.candy-nav-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.candy-nav-btn.active {
+  background: var(--lemon);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.75);
+}
+
+.candy-nav-btn.poster-btn {
+  background: #ffd6e5;
+}
+
+.candy-nav-btn.poster-btn.active {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  border: 2px solid var(--ink);
+  line-height: 1.2;
+}
+
+/* Tactile Pop CTA Button */
+.pop-btn {
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ffeb70 0%, #ffd23f 100%);
+  box-shadow: 0 5px 0 var(--ink), inset 0 3px 0 rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+}
+
+.pop-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.pop-btn.primary {
+  background: linear-gradient(180deg, #ff8a5b 0%, #ff5e3a 100%);
+  color: #fff;
+}
+
+.pop-btn.mint {
+  background: linear-gradient(180deg, #7ef6d5 0%, #34dbac 100%);
+  color: var(--ink);
+}
+
+.pop-btn.pink {
+  background: linear-gradient(180deg, #ff85ac 0%, #ff5286 100%);
+  color: #fff;
+}
+
+.pop-btn.sm {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-width: 2.5px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+/* Jelly Character Physics Animations */
+@keyframes mascotBreathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-6px) scale(0.985, 1.022); }
+}
+
+@keyframes jellyPoke {
+  0% { transform: scale(1, 1); }
+  18% { transform: scale(1.24, 0.76) translateY(10px); }
+  42% { transform: scale(0.88, 1.16) translateY(-16px); }
+  66% { transform: scale(1.09, 0.92) translateY(3px); }
+  84% { transform: scale(0.97, 1.03) translateY(-2px); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes happyJump {
+  0% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(8px) scale(1.18, 0.82); }
+  45% { transform: translateY(-34px) scale(0.92, 1.12) rotate(-4deg); }
+  70% { transform: translateY(4px) scale(1.12, 0.88) rotate(3deg); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes musicDance {
+  0%, 100% { transform: rotate(0deg) translateY(0) scale(1); }
+  25% { transform: rotate(-9deg) translateY(-10px) scale(1.04, 0.96); }
+  50% { transform: rotate(0deg) translateY(2px) scale(1.08, 0.92); }
+  75% { transform: rotate(9deg) translateY(-10px) scale(1.04, 0.96); }
+}
+
+@keyframes eggWobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) scale(1.06, 0.94); }
+  45% { transform: rotate(10deg) scale(0.95, 1.06); }
+  70% { transform: rotate(-6deg) scale(1.03, 0.97); }
+}
+
+@keyframes floatUpFade {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20% { transform: translate(-50%, -12px) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -68px) scale(0.9); opacity: 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes holoShimmer {
+  0% { transform: translateX(-140%) rotate(22deg); }
+  100% { transform: translateX(220%) rotate(22deg); }
+}
+
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.35; }
+  50% { transform: translate(12px, -18px) scale(1.25); opacity: 0.95; }
+}
+
+@keyframes speechPop {
+  0% { transform: translateX(-50%) scale(0.6) translateY(8px); opacity: 0; }
+  65% { transform: translateX(-50%) scale(1.06) translateY(-2px); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1) translateY(0); opacity: 1; }
+}
+
+.mascot-breathe {
+  animation: mascotBreathe 2.8s ease-in-out infinite;
+}
+
+.mascot-poke {
+  animation: jellyPoke 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mascot-jump {
+  animation: happyJump 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mascot-dance {
+  animation: musicDance 0.8s ease-in-out 2;
+}
+
+.egg-wobble {
+  animation: eggWobble 0.45s ease-in-out;
+}
+
+/* Holographic Card Shimmer */
+.holo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: holoShimmer 3.6s ease-in-out infinite;
+}
+
+/* Custom thin scrollbars inside studio tabs */
+.scroll-clean {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scroll-clean::-webkit-scrollbar {
+  display: none;
+}
+
+/* Desktop-only Studio Preview Bar (hidden on mobile screens < 820px) */
+.desktop-studio-bar {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .desktop-studio-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: fixed;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 224px;
+    padding: 16px 14px;
+    border-radius: 24px;
+    background: rgba(255, 252, 245, 0.94);
+    border: 3px solid var(--ink);
+    box-shadow: 0 12px 30px rgba(42, 27, 61, 0.14), 0 5px 0 var(--ink);
+    backdrop-filter: blur(10px);
+    z-index: 40;
+  }
+}
+
+.studio-scene-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 13px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.studio-scene-btn:hover {
+  background: #effcf8;
+  transform: translateX(-2px);
+}
+
+.studio-scene-btn.active {
+  background: var(--lemon);
+  box-shadow: 0 2px 0 var(--ink);
+}
